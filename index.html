@@ -604,3 +604,248 @@
             <span class="badge">Атмосфера</span>
             <h3>Праздничный декор</h3>
             <p class="muted" style="margin:
+0;">Зимнее оформление кафе на время события.</p>
+          </div>
+          <div class="subcard">
+            <span class="badge">Кооп</span>
+            <h3>Командные роли</h3>
+            <p class="muted" style="margin:0;">Распределение задач между Поваром, Бариста, Электриком и Инженером (техника, генератор).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>A Irregular Cafe — Вики • Ивент: 1 января — февраль</span>
+      <span>Поддерживает прямые ссылки на разделы (#classes, #event, #calendar, #shop, #mechanics)</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="max-width:1060px;margin:0 auto;padding:20px;color:#f5ece6;background:#1d1613;border:1px solid #3a2d27;">
+      Для интерактивного поиска, трекера адвент-календаря и таймера включите JavaScript.
+      Основные разделы: Повар (Cook), Бариста (Barista), Электрик (Electrician), Инженер (Engineer), Санта (Santa), Эльф (Elf), Candy Shop и 32-дневный адвент-календарь.
+    </div>
+  </noscript>
+
+  <script>
+    const classesData = [
+      { id: "cook", name: "Повар (Cook)", cat: "Основные", price: "10 конфет (20%)", desc: "Базовый класс кухни. Отвечает за приготовление еды." },
+      { id: "barista", name: "Бариста (Barista)", cat: "Основные", price: "20 конфет (20%)", desc: "Класс напитков и стойки." },
+      { id: "electrician", name: "Электрик (Electrician)", cat: "Основные", price: "35 конфет (35%)", desc: "Работа с электрикой и щитками." },
+      { id: "engineer", name: "Инженер (Engineer)", cat: "Основные", price: "60 конфет (60%)", desc: "Обслуживание оборудования и генератора." },
+      { id: "santa", name: "Санта (Santa)", cat: "Ивентовые", price: "День 32 / ивент", desc: "Баффы: Coffee Rush, Holiday Bonus, Double Present, Reindeer Dash, Snowstorm Sprint. Дебаффы: Santa's Chill, Spoiled Milk, Coal in the Present, Frozen Boots, Grinch Tax." },
+      { id: "elf", name: "Эльф (Elf)", cat: "Ивентовые", price: "Ивент", desc: "Каждые 45 сек в инвентарь падает подарок: кофе, круассан или приготовленная пицца." }
+    ];
+
+    const shopData = [
+      { name: "Cook", type: "Класс", price: "10 конфет", priceNum: 10, details: "Класс — 20%" },
+      { name: "Barista", type: "Класс", price: "20 конфет", priceNum: 20, details: "Класс — 20%" },
+      { name: "Electrician", type: "Класс", price: "35 конфет", priceNum: 35, details: "Класс — 35%" },
+      { name: "Engineer", type: "Класс", price: "60 конфет", priceNum: 60, details: "Класс — 60%" },
+      { name: "Монеты (9 вариантов)", type: "Валюта", price: "4–85 конфет", priceNum: 4, details: "50–1500 монет (60%)" },
+      { name: "Mystery Box", type: "Коробка", price: "25 конфет", priceNum: 25, details: "10–100 монет (50%)" },
+      { name: "Big Box", type: "Коробка", price: "55 конфет", priceNum: 55, details: "400–2000 монет (35%)" },
+      { name: "Mega Box", type: "Коробка", price: "100 конфет", priceNum: 100, details: "1000–3500 монет (20%)" },
+      { name: "Noon Class", type: "Класс", price: "30 конфет", priceNum: 30, details: "Случайный класс (40%)" },
+      { name: "Slot Machine", type: "Валюта", price: "9 конфет", priceNum: 9, details: "Выигрыш 0–300 монет (50%)" }
+    ];
+
+    const storageKey = "aic_days";
+    let memoryDays = [];
+    function loadSavedDays() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter(n => Number.isInteger(n) && n >= 1 && n <= 32) : [];
+      } catch (e) {
+        return memoryDays.slice();
+      }
+    }
+    function persistDays(days) {
+      memoryDays = days.slice();
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(days));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    const validTabs = ["classes", "event", "calendar", "shop", "mechanics"];
+    const tabLinks = document.querySelectorAll("a.tab");
+    function setActiveTab(tabId, updateHash) {
+      const target = validTabs.includes(tabId) ? tabId : "classes";
+      tabLinks.forEach(a => a.classList.toggle("active", a.dataset.tab === target));
+      document.querySelectorAll("main section.panel").forEach(s => s.classList.toggle("active", s.id === target));
+      if (updateHash) {
+        try { history.replaceState(null, "", "#" + target); } catch (e) { location.hash = target; }
+      }
+    }
+    tabLinks.forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        setActiveTab(link.dataset.tab, true);
+      });
+    });
+    window.addEventListener("hashchange", () => {
+      setActiveTab(location.hash.replace("#", ""), false);
+    });
+    setActiveTab(location.hash.replace("#", ""), false);
+
+    const grid = document.getElementById("classGrid");
+    const search = document.getElementById("search");
+    const filterCat = document.getElementById("filterCat");
+    const classCount = document.getElementById("classCount");
+
+    function renderClasses() {
+      const q = search.value.trim().toLowerCase();
+      const cat = filterCat.value;
+      const list = classesData.filter(c =>
+        (cat === "all" || c.cat === cat) &&
+        (!q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.price.toLowerCase().includes(q))
+      );
+      classCount.textContent = `Показано: ${list.length}`;
+      grid.innerHTML = list.map(c => `
+        <article class="card class-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge ${c.cat === "Ивентовые" ? "event" : ""}">${c.cat}</span>
+            <span class="muted" style="font-size:0.8rem;">${c.price}</span>
+          </div>
+          <h3>${c.name}</h3>
+          <p class="muted" style="margin:0;">${c.desc}</p>
+        </article>
+      `).join("") || "<p class='muted'>По запросу ничего не найдено.</p>";
+    }
+    search.addEventListener("input", renderClasses);
+    filterCat.addEventListener("change", renderClasses);
+    renderClasses();
+
+    const calGrid = document.getElementById("calGrid");
+    const calStats = document.getElementById("calStats");
+    const headerProgress = document.getElementById("headerProgress");
+    const calProgressBar = document.getElementById("calProgressBar");
+    const calProgressFill = document.getElementById("calProgressFill");
+    let saved = loadSavedDays();
+
+    function updateCalendarUI() {
+      const count = saved.length;
+      const pct = Math.round((count / 32) * 100);
+      calStats.textContent = `Получено: ${count} из 32 (${pct}%)`;
+      headerProgress.textContent = `Календарь: ${count} / 32`;
+      calProgressBar.setAttribute("aria-valuenow", String(count));
+      calProgressFill.style.width = `${pct}%`;
+    }
+
+    function renderCalendar() {
+      calGrid.innerHTML = "";
+      for (let d = 1; d <= 32; d++) {
+        const isClaimed = saved.includes(d);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day" + (isClaimed ? " claimed" : "") + (d === 32 ? " highlight" : "");
+        btn.setAttribute("aria-pressed", String(isClaimed));
+        btn.innerHTML = `
+          <div class="day-head">
+            <strong>День ${d}</strong>
+            <span aria-hidden="true">${isClaimed ? "✓" : ""}</span>
+          </div>
+          <div class="muted" style="font-size:0.78rem;">${d === 32 ? "Санта / Финал" : "Награда"}</div>
+        `;
+        btn.addEventListener("click", () => {
+          const idx = saved.indexOf(d);
+          if (idx >= 0) {
+            saved.splice(idx, 1);
+            showToast(`Отметка дня ${d} снята`);
+          } else {
+            saved.push(d);
+            showToast(`День ${d} отмечен как полученный`);
+          }
+          persistDays(saved);
+          const nowClaimed = saved.includes(d);
+          btn.classList.toggle("claimed", nowClaimed);
+          btn.setAttribute("aria-pressed", String(nowClaimed));
+          btn.querySelector(".day-head span").textContent = nowClaimed ? "✓" : "";
+          updateCalendarUI();
+        });
+        calGrid.appendChild(btn);
+      }
+      updateCalendarUI();
+    }
+
+    document.getElementById("resetCal").addEventListener("click", () => {
+      saved = [];
+      persistDays(saved);
+      renderCalendar();
+      showToast("Прогресс календаря сброшен");
+    });
+    renderCalendar();
+
+    const shopBody = document.getElementById("shopBody");
+    const shopSearch = document.getElementById("shopSearch");
+    const shopType = document.getElementById("shopType");
+    let sortKey = "priceNum";
+    let sortDir = 1;
+
+    function renderShop() {
+      const q = shopSearch.value.trim().toLowerCase();
+      const t = shopType.value;
+      const rows = shopData
+        .filter(item =>
+          (t === "all" || item.type === t) &&
+          (!q || item.name.toLowerCase().includes(q) || item.details.toLowerCase().includes(q) || item.price.toLowerCase().includes(q))
+        )
+        .sort((a, b) => {
+          const av = a[sortKey];
+          const bv = b[sortKey];
+          if (typeof av === "number" && typeof bv === "number") return (av - bv) * sortDir;
+          return String(av).localeCompare(String(bv), "ru") * sortDir;
+        });
+
+      shopBody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="badge">${r.type}</span></td>
+          <td>${r.price}</td>
+          <td class="muted">${r.details}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="muted">Товары не найдены.</td></tr>`;
+    }
+
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortDir *= -1;
+        else { sortKey = key; sortDir = 1; }
+        renderShop();
+      });
+    });
+    shopSearch.addEventListener("input", renderShop);
+    shopType.addEventListener("change", renderShop);
+    renderShop();
+
+    let rotationInterval = null;
+    function updateTimer() {
+      const now = new Date();
+      const m = 59 - now.getMinutes();
+      const s = 59 - now.getSeconds();
+      const text = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      document.getElementById("timer").textContent = text;
+      document.getElementById("heroTimer").textContent = text;
+    }
+    updateTimer();
+    if (rotationInterval) clearInterval(rotationInterval);
+    rotationInterval = setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
