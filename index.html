@@ -1,616 +1,278 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Irregular Cafe — Вики: классы, новогодний ивент, Candy Shop</title>
-  <meta name="description" content="Неофициальная вики по игре A Irregular Cafe: все основные и ивентовые классы (Санта, Эльф), 32-дневный адвент-календарь с трекером, Candy Shop с почасовой ротацией и праздничные активности." />
-  <meta name="keywords" content="A Irregular Cafe, вики, классы, новогодний ивент, Candy Shop, адвент-календарь, Санта, Эльф, Повар, Бариста, Электрик, Инженер" />
+  <title>A Irregular Cafe Wiki — Classes, Prices, Event & Candy Shop</title>
+  <meta name="description" content="Unofficial wiki for A Irregular Cafe (Roblox, by Trempars): all classes with Cash and Candy Shop prices, New Year event buffs & debuffs, 32-day Advent calendar tracker, Candy Shop hourly rotation, lobby modes, and kitchen gameplay guide." />
+  <meta name="keywords" content="A Irregular Cafe, Trempars, Roblox wiki, classes, Barista price, Electrician price, Engineer price, Santa, Elf, Candy Shop, Advent calendar, New Year event" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="gGReoK1a8VM9sV_g22BAkPkKMQczNeZwSGAhYLnaDyQ" />
   <link rel="canonical" href="https://ttenpars.github.io/a-irregular-cafe-wiki/" />
   <meta name="theme-color" content="#120e0c" />
-
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="A Irregular Cafe — Вики" />
-  <meta property="og:description" content="Классы, новогодний ивент (1 января — февраль), интерактивный адвент-календарь на 32 дня и таблица Candy Shop с таймером ротации." />
+  <meta property="og:title" content="A Irregular Cafe — Wiki" />
+  <meta property="og:description" content="Complete guide to A Irregular Cafe classes (Cook, Barista, Electrician, Engineer, Santa, Elf), Cash & Candy Shop prices, Advent calendar, and cafe gameplay." />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="A Irregular Cafe — Вики" />
-  <meta name="twitter:description" content="Справочник по классам, новогодним баффам Санты, адвент-календарю и Candy Shop в A Irregular Cafe." />
-
-  <!-- Structured Data (Schema.org) -->
+  <meta name="twitter:title" content="A Irregular Cafe — Wiki" />
+  <meta name="twitter:description" content="Classes, Cash prices, New Year event, 32-day Advent calendar, and Candy Shop table for A Irregular Cafe." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "A Irregular Cafe — Вики",
-    "inLanguage": "ru",
-    "description": "Справочник по игре A Irregular Cafe: классы, новогодний ивент, 32-дневный адвент-календарь и магазин Candy Shop."
+    "name": "A Irregular Cafe — Wiki",
+    "inLanguage": "en",
+    "description": "Wiki for Roblox game A Irregular Cafe by Trempars: classes, Cash prices, New Year event, 32-day Advent calendar, Candy Shop, and gameplay mechanics."
   }
   </script>
-
   <style>
-    :root {
-      --bg: #120e0c;
-      --bg-grad: radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 42%),
-                 radial-gradient(circle at bottom left, rgba(125, 211, 252, 0.08), transparent 45%);
-      --surface: #1d1613;
-      --surface-2: #271e1a;
-      --surface-hover: #312520;
-      --text: #f5ece6;
-      --muted: #b9a79d;
-      --accent: #f59e0b;
-      --accent-dark: #120e0c;
-      --ice: #7dd3fc;
-      --green: #22c55e;
-      --green-bg: #14281d;
-      --red: #fca5a5;
-      --red-bg: rgba(239, 68, 68, 0.12);
-      --border: #3a2d27;
-      --radius: 12px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      background-image: var(--bg-grad);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.55;
-      display: flex;
-      flex-direction: column;
-    }
-
-    a { color: var(--ice); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--accent);
-      color: var(--accent-dark);
-      padding: 8px 14px;
-      font-weight: 700;
-      z-index: 100;
-    }
-    .skip-link:focus { left: 10px; top: 10px; border-radius: 8px; }
-
-    .wrap { max-width: 1060px; margin: 0 auto; width: 100%; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(18, 14, 12, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-    }
-
-    .top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #b45309);
-      display: grid;
-      place-items: center;
-      color: #120e0c;
-      font-weight: 800;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-    .brand h1 span { color: var(--accent); }
-
-    .header-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    a.tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    a.tab:hover {
-      background: var(--surface-hover);
-      text-decoration: none;
-    }
-    a.tab.active {
-      background: var(--accent);
-      color: var(--accent-dark);
-      font-weight: 700;
-      border-color: var(--accent);
-    }
-
-    main {
-      flex: 1;
-      padding: 24px 20px 64px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(29, 22, 19, 0.95) 55%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .hero-copy { max-width: 640px; }
-    .hero-copy h2 { margin: 0 0 6px; font-size: 1.35rem; color: var(--text); }
-    .hero-copy p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .stat {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      min-width: 108px;
-      text-align: center;
-    }
-    .stat strong {
-      display: block;
-      font-size: 1.15rem;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-    .stat span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    section.panel { display: none; }
-    section.panel.active { display: block; animation: fadeIn 0.18s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .class-card:hover {
-      border-color: rgba(245, 158, 11, 0.55);
-      transform: translateY(-2px);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.78rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--ice);
-      border: 1px solid var(--border);
-      font-weight: 600;
-    }
-    .badge.event { color: var(--accent); border-color: rgba(245, 158, 11, 0.45); }
-    .badge.ok { color: #86efac; border-color: rgba(34, 197, 94, 0.45); background: var(--green-bg); }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-      align-items: center;
-    }
-    input, select, button.btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-    input[type="search"] { flex: 1; min-width: 220px; }
-    input:focus, select:focus, button.btn:focus-visible, a.tab:focus-visible, .day:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    button.btn {
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    button.btn:hover { background: var(--surface-hover); border-color: var(--accent); }
-    button.btn.accent {
-      background: var(--accent);
-      color: var(--accent-dark);
-      border-color: var(--accent);
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .pill {
-      font-size: 0.8rem;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .pill.buff { border-color: rgba(34, 197, 94, 0.45); background: var(--green-bg); color: #bbf7d0; }
-    .pill.debuff { border-color: rgba(239, 68, 68, 0.4); background: var(--red-bg); color: var(--red); }
-
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-top: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      min-width: 460px;
-    }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-    }
-    tr:last-child td { border-bottom: none; }
-    th {
-      background: var(--surface-2);
-      color: var(--accent);
-      font-weight: 700;
-      user-select: none;
-    }
-    th.sortable { cursor: pointer; }
-    th.sortable:hover { background: var(--surface-hover); }
-    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
-
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 14px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--green));
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    .calendar {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 9px;
-    }
-    button.day {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 10px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      text-align: left;
-      font-family: inherit;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    button.day:hover { border-color: var(--ice); transform: translateY(-1px); }
-    button.day.claimed { border-color: var(--green); background: var(--green-bg); }
-    button.day.highlight { border-color: var(--accent); }
-    button.day.highlight.claimed { border-color: var(--green); }
-    .day-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    h2 { margin-top: 0; font-size: 1.25rem; }
-    h3 { margin: 8px 0 6px; font-size: 1.05rem; }
-    ul { margin: 8px 0 0; padding-left: 20px; }
-    li { margin-bottom: 6px; }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .subcard {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 18px 20px;
-      background: rgba(18, 14, 12, 0.75);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow);
-      font-size: 0.88rem;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 600px) {
-      header { padding: 12px 14px; }
-      main { padding: 16px 14px 48px; }
-      .hero { padding: 16px; }
-      .calendar { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
-    }
+    :root { --bg:#120e0c; --surf:#1d1613; --surf2:#271e1a; --hover:#312520; --text:#f5ece6; --muted:#b9a79d; --accent:#f59e0b; --ice:#7dd3fc; --green:#22c55e; --gbg:#14281d; --red:#fca5a5; --rbg:rgba(239,68,68,.12); --border:#3a2d27; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top right,rgba(245,158,11,.12),transparent 42%),var(--bg); color:var(--text); line-height:1.5; min-height:100vh; display:flex; flex-direction:column; }
+    .wrap { max-width:1040px; margin:0 auto; width:100%; }
+    header { position:sticky; top:0; z-index:20; background:rgba(18,14,12,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:14px 18px; }
+    .top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    h1 { margin:0; font-size:1.22rem; } h1 span { color:var(--accent); }
+    nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    a.tab { background:var(--surf2); color:var(--text); border:1px solid var(--border); padding:7px 12px; border-radius:9px; text-decoration:none; font-size:.9rem; font-weight:500; }
+    a.tab:hover { background:var(--hover); }
+    a.tab.active { background:var(--accent); color:#120e0c; font-weight:700; border-color:var(--accent); }
+    main { flex:1; padding:22px 18px 56px; }
+    .hero { background:linear-gradient(135deg,rgba(245,158,11,.12),var(--surf) 55%); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+    .hero h2 { margin:0 0 4px; font-size:1.28rem; } .hero p { margin:0; color:var(--muted); font-size:.93rem; max-width:600px; }
+    .stats { display:flex; flex-wrap:wrap; gap:8px; }
+    .stat { background:var(--surf2); border:1px solid var(--border); border-radius:10px; padding:8px 13px; text-align:center; min-width:96px; }
+    .stat strong { display:block; font-size:1.1rem; color:var(--accent); } .stat span { font-size:.75rem; color:var(--muted); }
+    section.panel { display:none; } section.panel.active { display:block; }
+    .card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px; }
+    .sub { background:var(--surf2); border:1px solid var(--border); border-radius:10px; padding:13px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .badge { display:inline-block; font-size:.76rem; padding:2px 8px; border-radius:999px; background:var(--surf2); color:var(--ice); border:1px solid var(--border); font-weight:600; }
+    .badge.ev { color:var(--accent); border-color:rgba(245,158,11,.45); }
+    .badge.ok { color:#86efac; border-color:rgba(34,197,94,.45); background:var(--gbg); }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center; }
+    input, select, button.btn { background:var(--surf2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 11px; font-size:.9rem; font-family:inherit; }
+    input[type="search"] { flex:1; min-width:200px; }
+    button.btn { cursor:pointer; font-weight:600; } button.btn:hover { border-color:var(--accent); }
+    .pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .pill { font-size:.8rem; padding:3px 8px; border-radius:7px; background:var(--surf2); border:1px solid var(--border); }
+    .pill.b { border-color:rgba(34,197,94,.45); background:var(--gbg); color:#bbf7d0; }
+    .pill.d { border-color:rgba(239,68,68,.4); background:var(--rbg); color:var(--red); }
+    .tw { overflow-x:auto; border:1px solid var(--border); border-radius:10px; margin-top:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; min-width:440px; }
+    th, td { border-bottom:1px solid var(--border); padding:9px 11px; text-align:left; } tr:last-child td { border-bottom:none; }
+    th { background:var(--surf2); color:var(--accent); } th.sort { cursor:pointer; }
+    .bar { height:10px; background:var(--surf2); border:1px solid var(--border); border-radius:999px; overflow:hidden; margin:10px 0 12px; }
+    .fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--green)); transition:width .2s; }
+    .cal { display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:8px; }
+    button.day { background:var(--surf2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px; text-align:left; cursor:pointer; font-family:inherit; font-size:.84rem; }
+    button.day.claimed { border-color:var(--green); background:var(--gbg); }
+    button.day.hl { border-color:var(--accent); }
+    .muted { color:var(--muted); font-size:.9rem; }
+    h2 { margin-top:0; font-size:1.2rem; } h3 { margin:8px 0 5px; font-size:1.02rem; }
+    ul { margin:8px 0 0; padding-left:18px; } li { margin-bottom:5px; }
+    footer { border-top:1px solid var(--border); padding:14px 18px; color:var(--muted); font-size:.84rem; }
+    @media(max-width:600px){ .cal{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));} }
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
-
   <header>
     <div class="wrap">
       <div class="top">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">AI</div>
-          <h1>A Irregular Cafe — <span>Вики</span></h1>
-        </div>
-        <div class="header-meta">
-          <span class="badge event">Ивент: 1 января — февраль</span>
-          <span class="badge" id="headerProgress">Календарь: 0 / 32</span>
+        <h1>A Irregular Cafe — <span>Wiki</span></h1>
+        <div class="stats">
+          <span class="badge ev">By Trempars (Roblox)</span>
+          <span class="badge" id="hdrProg">Advent: 0 / 32</span>
         </div>
       </div>
-      <nav id="tabs" aria-label="Разделы вики">
-        <a class="tab active" href="#classes" data-tab="classes">Классы</a>
-        <a class="tab" href="#event" data-tab="event">Новогодний ивент</a>
-        <a class="tab" href="#calendar" data-tab="calendar">Адвент-календарь</a>
+      <nav id="tabs" aria-label="Wiki sections">
+        <a class="tab active" href="#classes" data-tab="classes">Classes</a>
+        <a class="tab" href="#event" data-tab="event">New Year Event</a>
+        <a class="tab" href="#calendar" data-tab="calendar">Advent Calendar</a>
         <a class="tab" href="#shop" data-tab="shop">Candy Shop</a>
-        <a class="tab" href="#mechanics" data-tab="mechanics">Активности и декор</a>
+        <a class="tab" href="#gameplay" data-tab="gameplay">Gameplay & Lobbies</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="wrap">
+  <main class="wrap">
     <div class="hero">
-      <div class="hero-copy">
-        <h2>Справочник по классам и зимнему обновлению</h2>
-        <p>Быстрый поиск по основным и ивентовым ролям, таблица товаров Candy Shop с таймером почасовой ротации и личный трекер 32-дневного адвент-календаря.</p>
+      <div>
+        <h2>A Irregular Cafe — Guide &amp; Wiki</h2>
+        <p>Roblox cafe game by <strong>Trempars</strong> (Maturity: Minimal). Browse all classes with Cash &amp; Candy Shop prices, seasonal buffs, lobby modes, and kitchen mechanics.</p>
       </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <strong>6</strong>
-          <span>Классов</span>
-        </div>
-        <div class="stat">
-          <strong>32</strong>
-          <span>Дня ивента</span>
-        </div>
-        <div class="stat">
-          <strong id="heroTimer">--:--</strong>
-          <span>До ротации</span>
-        </div>
+      <div class="stats">
+        <div class="stat"><strong>6</strong><span>Classes</span></div>
+        <div class="stat"><strong>32</strong><span>Advent Days</span></div>
+        <div class="stat"><strong id="heroTimer">--:--</strong><span>Shop Reset</span></div>
       </div>
     </div>
 
-    <section id="classes" class="panel active" aria-labelledby="classes-title">
-      <h2 id="classes-title">Классы A Irregular Cafe</h2>
+    <section id="classes" class="panel active">
+      <h2>Classes &amp; Prices</h2>
       <div class="controls">
-        <input id="search" type="search" placeholder="Поиск класса, баффа или способности..." aria-label="Поиск класса" />
-        <select id="filterCat" aria-label="Фильтр по категории">
-          <option value="all">Все категории</option>
-          <option value="Основные">Основные</option>
-          <option value="Ивентовые">Ивентовые</option>
+        <input id="search" type="search" placeholder="Search class, price, buff, or ability..." />
+        <select id="filterCat">
+          <option value="all">All categories</option>
+          <option value="Base">Base</option>
+          <option value="Event">Event</option>
         </select>
-        <span class="badge" id="classCount">Показано: 6</span>
+        <span class="badge" id="classCount">Showing: 6</span>
       </div>
-      <div class="grid" id="classGrid"></div>
+      <div class="grid" id="classGrid">
+        <article class="card cls" data-cat="Base">
+          <span class="badge">Base</span>
+          <h3>Cook</h3>
+          <p class="muted" style="margin:0 0 6px;">Basic kitchen class focused on preparing food.</p>
+          <div class="pills"><span class="pill">Candy Shop: 10 candies (20%)</span></div>
+        </article>
+        <article class="card cls" data-cat="Base">
+          <span class="badge">Base</span>
+          <h3>Barista</h3>
+          <p class="muted" style="margin:0 0 6px;">Drinks and counter specialist.</p>
+          <div class="pills"><span class="pill b">Class Shop: $250</span><span class="pill">Candy Shop: 20 candies (20%)</span></div>
+        </article>
+        <article class="card cls" data-cat="Base">
+          <span class="badge">Base</span>
+          <h3>Electrician</h3>
+          <p class="muted" style="margin:0 0 6px;">Handles electricity and electrical panels on the exterior wall.</p>
+          <div class="pills"><span class="pill b">Class Shop: $350</span><span class="pill">Candy Shop: 35 candies (35%)</span></div>
+        </article>
+        <article class="card cls" data-cat="Base">
+          <span class="badge">Base</span>
+          <h3>Engineer</h3>
+          <p class="muted" style="margin:0 0 6px;">Maintains cafe equipment and the generator.</p>
+          <div class="pills"><span class="pill b">Class Shop: $750</span><span class="pill">Candy Shop: 60 candies (60%)</span></div>
+        </article>
+        <article class="card cls" data-cat="Event">
+          <span class="badge ev">Event</span>
+          <h3>Santa</h3>
+          <p class="muted" style="margin:0 0 6px;">Buffs: Coffee Rush, Holiday Bonus, Double Present, Reindeer Dash, Snowstorm Sprint. Debuffs: Santa's Chill, Spoiled Milk, Coal in the Present, Frozen Boots, Grinch Tax.</p>
+          <div class="pills"><span class="pill">Advent Day 32 / Event</span></div>
+        </article>
+        <article class="card cls" data-cat="Event">
+          <span class="badge ev">Event</span>
+          <h3>Elf</h3>
+          <p class="muted" style="margin:0 0 6px;">Every 45 seconds grants a gift in your inventory: coffee, croissant, or cooked pizza.</p>
+          <div class="pills"><span class="pill">New Year Event</span></div>
+        </article>
+      </div>
     </section>
 
-    <section id="event" class="panel" aria-labelledby="event-title">
+    <section id="event" class="panel">
       <div class="card">
-        <h2 id="event-title">Новогодний игровой ивент (1 января — февраль)</h2>
-        <p class="muted">Сезонное обновление с 32-дневным адвент-календарём, магазином Candy Shop с почасовой ротацией, ивентовыми классами и праздничными активностями.</p>
-
-        <div class="two-col">
-          <div class="subcard">
-            <span class="badge event">Ивентовый класс</span>
-            <h3>Санта (Santa)</h3>
-            <p class="muted" style="margin:0 0 8px;">Случайным образом накладывает праздничные баффы и дебаффы:</p>
-            <div style="font-size:0.86rem;font-weight:600;color:#86efac;">Баффы</div>
-            <div class="pill-row">
-              <span class="pill buff">Coffee Rush</span>
-              <span class="pill buff">Holiday Bonus</span>
-              <span class="pill buff">Double Present</span>
-              <span class="pill buff">Reindeer Dash</span>
-              <span class="pill buff">Snowstorm Sprint</span>
+        <h2>New Year Event (Opens January 1 — February)</h2>
+        <p class="muted">Seasonal update featuring a 32-day Advent calendar, hourly-rotating Candy Shop, festive decor, gift wrapping, and two event classes.</p>
+        <div class="grid">
+          <div class="sub">
+            <span class="badge ev">Event Class</span>
+            <h3>Santa</h3>
+            <p class="muted" style="margin:0 0 6px;">Applies random holiday buffs and debuffs:</p>
+            <div class="pills">
+              <span class="pill b">Coffee Rush</span><span class="pill b">Holiday Bonus</span><span class="pill b">Double Present</span><span class="pill b">Reindeer Dash</span><span class="pill b">Snowstorm Sprint</span>
             </div>
-            <div style="font-size:0.86rem;font-weight:600;color:var(--red);margin-top:10px;">Дебаффы</div>
-            <div class="pill-row">
-              <span class="pill debuff">Santa's Chill</span>
-              <span class="pill debuff">Spoiled Milk</span>
-              <span class="pill debuff">Coal in the Present</span>
-              <span class="pill debuff">Frozen Boots</span>
-              <span class="pill debuff">Grinch Tax</span>
+            <div class="pills">
+              <span class="pill d">Santa's Chill</span><span class="pill d">Spoiled Milk</span><span class="pill d">Coal in the Present</span><span class="pill d">Frozen Boots</span><span class="pill d">Grinch Tax</span>
             </div>
           </div>
-
-          <div class="subcard">
-            <span class="badge event">Ивентовый класс</span>
-            <h3>Эльф (Elf)</h3>
-            <p class="muted" style="margin:0 0 10px;">Каждые <strong>45 секунд</strong> в инвентарь падает один из праздничных подарков:</p>
-            <div class="pill-row">
-              <span class="pill">Кофе</span>
-              <span class="pill">Круассан</span>
-              <span class="pill">Приготовленная пицца</span>
-            </div>
+          <div class="sub">
+            <span class="badge ev">Event Class</span>
+            <h3>Elf</h3>
+            <p class="muted" style="margin:0 0 8px;">Every <strong>45 seconds</strong> adds one gift to your inventory:</p>
+            <div class="pills"><span class="pill">Coffee</span><span class="pill">Croissant</span><span class="pill">Cooked Pizza</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="calendar" class="panel" aria-labelledby="calendar-title">
+    <section id="calendar" class="panel">
       <div class="card">
         <div class="top">
           <div>
-            <h2 id="calendar-title" style="margin-bottom:4px;">32-дневный адвент-календарь</h2>
-            <p class="muted" style="margin:0;">Нажимайте на дни, чтобы отмечать полученные награды. Прогресс сохраняется локально в браузере.</p>
+            <h2 style="margin-bottom:2px;">32-Day Advent Calendar</h2>
+            <p class="muted" style="margin:0;">Click days to track claimed rewards (saved locally in your browser).</p>
           </div>
           <div class="controls" style="margin:0;">
-            <span class="badge ok" id="calStats">Получено: 0 из 32</span>
-            <button type="button" class="btn" id="resetCal">Сбросить</button>
+            <span class="badge ok" id="calStats">Claimed: 0 / 32</span>
+            <button type="button" class="btn" id="resetCal">Reset</button>
           </div>
         </div>
-        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="calProgressBar">
-          <div class="progress-fill" id="calProgressFill"></div>
-        </div>
-        <div class="calendar" id="calGrid"></div>
+        <div class="bar"><div class="fill" id="calFill"></div></div>
+        <div class="cal" id="calGrid"></div>
       </div>
     </section>
 
-    <section id="shop" class="panel" aria-labelledby="shop-title">
+    <section id="shop" class="panel">
       <div class="card">
         <div class="top">
           <div>
-            <h2 id="shop-title" style="margin-bottom:4px;">Candy Shop — почасовая ротация</h2>
-            <p class="muted" style="margin:0;">До следующего обновления часа: <strong id="timer" style="color:var(--accent);">--:--</strong></p>
+            <h2 style="margin-bottom:2px;">Candy Shop — Hourly Rotation</h2>
+            <p class="muted" style="margin:0;">Next rotation in: <strong id="timer" style="color:var(--accent);">--:--</strong></p>
           </div>
           <div class="controls" style="margin:0;">
-            <input id="shopSearch" type="search" placeholder="Поиск товара..." style="min-width:170px;" aria-label="Поиск товара в Candy Shop" />
-            <select id="shopType" aria-label="Тип товара">
-              <option value="all">Все товары</option>
-              <option value="Класс">Классы</option>
-              <option value="Коробка">Коробки</option>
-              <option value="Валюта">Монеты / слоты</option>
+            <input id="shopSearch" type="search" placeholder="Filter items..." style="min-width:160px;" />
+            <select id="shopType">
+              <option value="all">All items</option>
+              <option value="Class">Classes</option>
+              <option value="Box">Boxes</option>
+              <option value="Currency">Coins / Slots</option>
             </select>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="tw">
           <table>
             <thead>
-              <tr>
-                <th class="sortable" data-sort="name">Товар ↕</th>
-                <th class="sortable" data-sort="type">Категория ↕</th>
-                <th class="sortable" data-sort="priceNum">Цена ↕</th>
-                <th>Шанс / Детали</th>
-              </tr>
+              <tr><th class="sort" data-sort="name">Item ↕</th><th class="sort" data-sort="type">Category ↕</th><th class="sort" data-sort="price">Price ↕</th><th>Chance / Details</th></tr>
             </thead>
-            <tbody id="shopBody"></tbody>
+            <tbody id="shopBody">
+              <tr data-type="Class" data-name="Cook" data-price="10"><td><strong>Cook</strong></td><td><span class="badge">Class</span></td><td>10 candies</td><td class="muted">Class — 20%</td></tr>
+              <tr data-type="Class" data-name="Barista" data-price="20"><td><strong>Barista</strong></td><td><span class="badge">Class</span></td><td>20 candies</td><td class="muted">Class — 20%</td></tr>
+              <tr data-type="Class" data-name="Electrician" data-price="35"><td><strong>Electrician</strong></td><td><span class="badge">Class</span></td><td>35 candies</td><td class="muted">Class — 35%</td></tr>
+              <tr data-type="Class" data-name="Engineer" data-price="60"><td><strong>Engineer</strong></td><td><span class="badge">Class</span></td><td>60 candies</td><td class="muted">Class — 60%</td></tr>
+              <tr data-type="Currency" data-name="Coins (9 options)" data-price="4"><td><strong>Coins (9 options)</strong></td><td><span class="badge">Currency</span></td><td>4–85 candies</td><td class="muted">50–1500 coins (60%)</td></tr>
+              <tr data-type="Box" data-name="Mystery Box" data-price="25"><td><strong>Mystery Box</strong></td><td><span class="badge">Box</span></td><td>25 candies</td><td class="muted">10–100 coins (50%)</td></tr>
+              <tr data-type="Box" data-name="Big Box" data-price="55"><td><strong>Big Box</strong></td><td><span class="badge">Box</span></td><td>55 candies</td><td class="muted">400–2000 coins (35%)</td></tr>
+              <tr data-type="Box" data-name="Mega Box" data-price="100"><td><strong>Mega Box</strong></td><td><span class="badge">Box</span></td><td>100 candies</td><td class="muted">1000–3500 coins (20%)</td></tr>
+              <tr data-type="Class" data-name="Noon Class" data-price="30"><td><strong>Noon Class</strong></td><td><span class="badge">Class</span></td><td>30 candies</td><td class="muted">Random class (40%)</td></tr>
+              <tr data-type="Currency" data-name="Slot Machine" data-price="9"><td><strong>Slot Machine</strong></td><td><span class="badge">Currency</span></td><td>9 candies</td><td class="muted">Win 0–300 coins (50%)</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section id="mechanics" class="panel" aria-labelledby="mechanics-title">
+    <section id="gameplay" class="panel">
       <div class="card">
-        <h2 id="mechanics-title">Активности и декор</h2>
+        <h2>Gameplay, Lobbies &amp; Cafe Stations</h2>
         <div class="grid">
-          <div class="subcard">
-            <span class="badge event">Сезонная активность</span>
-            <h3>Упаковка подарков</h3>
-            <p class="muted" style="margin:0;">Праздничная активность новогоднего ивента.</p>
+          <div class="sub">
+            <span class="badge">Lobbies</span>
+            <h3>Create Lobby Modes</h3>
+            <ul>
+              <li><strong>Solo</strong> — 1 player</li>
+              <li><strong>Duo</strong> — 2 players</li>
+              <li><strong>Trio</strong> — 3 players</li>
+              <li>Open Lobbies list with a 5-second teleport countdown.</li>
+            </ul>
           </div>
-          <div class="subcard">
-            <span class="badge">Атмосфера</span>
-            <h3>Праздничный декор</h3>
-            <p class="muted" style="margin:
-0;">Зимнее оформление кафе на время события.</p>
+          <div class="sub">
+            <span class="badge ev">Shifts</span>
+            <h3>Shift &amp; Food Workflow</h3>
+            <ul>
+              <li>Top HUD tracks current shift and orders (e.g. <strong>SHIFT 1 0/5</strong>).</li>
+              <li><strong>Coffee:</strong> Take a cup → Coffee machine (<strong>Brew coffee, 8s</strong>).</li>
+              <li><strong>Croissant:</strong> Pick up directly from the bakery shelf.</li>
+              <li><strong>Pizza:</strong> Take raw pizza → put in <strong>Microwave</strong> → take cooked pizza out.</li>
+            </ul>
           </div>
-          <div class="subcard">
-            <span class="badge">Кооп</span>
-            <h3>Командные роли</h3>
-            <p class="muted" style="margin:0;">Распределение задач между Поваром, Бариста, Электриком и Инженером (техника, генератор).</p>
+          <div class="sub">
+            <span class="badge">Events &amp; Power</span>
+            <h3>Cafe Systems &amp; Activities</h3>
+            <ul>
+              <li><strong>Exterior Electrical Panel:</strong> Red &amp; blue cables run outside to a wall panel.</li>
+              <li><strong>Gift Wrapping</strong> — seasonal New Year activity.</li>
+              <li><strong>Holiday Decor</strong> — winter cafe decorations.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -618,235 +280,79 @@
   </main>
 
   <footer>
-    <div class="wrap footer-inner">
-      <span>A Irregular Cafe — Вики • Ивент: 1 января — февраль</span>
-      <span>Поддерживает прямые ссылки на разделы (#classes, #event, #calendar, #shop, #mechanics)</span>
+    <div class="wrap top">
+      <span>A Irregular Cafe — Unofficial Wiki • Game by Trempars (Roblox)</span>
+      <span>Direct links: #classes • #event • #calendar • #shop • #gameplay</span>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <noscript>
-    <div style="max-width:1060px;margin:0 auto;padding:20px;color:#f5ece6;background:#1d1613;border:1px solid #3a2d27;">
-      Для интерактивного поиска, трекера адвент-календаря и таймера включите JavaScript.
-      Основные разделы: Повар (Cook), Бариста (Barista), Электрик (Electrician), Инженер (Engineer), Санта (Santa), Эльф (Elf), Candy Shop и 32-дневный адвент-календарь.
-    </div>
-  </noscript>
-
   <script>
-    const classesData = [
-      { id: "cook", name: "Повар (Cook)", cat: "Основные", price: "10 конфет (20%)", desc: "Базовый класс кухни. Отвечает за приготовление еды." },
-      { id: "barista", name: "Бариста (Barista)", cat: "Основные", price: "20 конфет (20%)", desc: "Класс напитков и стойки." },
-      { id: "electrician", name: "Электрик (Electrician)", cat: "Основные", price: "35 конфет (35%)", desc: "Работа с электрикой и щитками." },
-      { id: "engineer", name: "Инженер (Engineer)", cat: "Основные", price: "60 конфет (60%)", desc: "Обслуживание оборудования и генератора." },
-      { id: "santa", name: "Санта (Santa)", cat: "Ивентовые", price: "День 32 / ивент", desc: "Баффы: Coffee Rush, Holiday Bonus, Double Present, Reindeer Dash, Snowstorm Sprint. Дебаффы: Santa's Chill, Spoiled Milk, Coal in the Present, Frozen Boots, Grinch Tax." },
-      { id: "elf", name: "Эльф (Elf)", cat: "Ивентовые", price: "Ивент", desc: "Каждые 45 сек в инвентарь падает подарок: кофе, круассан или приготовленная пицца." }
-    ];
-
-    const shopData = [
-      { name: "Cook", type: "Класс", price: "10 конфет", priceNum: 10, details: "Класс — 20%" },
-      { name: "Barista", type: "Класс", price: "20 конфет", priceNum: 20, details: "Класс — 20%" },
-      { name: "Electrician", type: "Класс", price: "35 конфет", priceNum: 35, details: "Класс — 35%" },
-      { name: "Engineer", type: "Класс", price: "60 конфет", priceNum: 60, details: "Класс — 60%" },
-      { name: "Монеты (9 вариантов)", type: "Валюта", price: "4–85 конфет", priceNum: 4, details: "50–1500 монет (60%)" },
-      { name: "Mystery Box", type: "Коробка", price: "25 конфет", priceNum: 25, details: "10–100 монет (50%)" },
-      { name: "Big Box", type: "Коробка", price: "55 конфет", priceNum: 55, details: "400–2000 монет (35%)" },
-      { name: "Mega Box", type: "Коробка", price: "100 конфет", priceNum: 100, details: "1000–3500 монет (20%)" },
-      { name: "Noon Class", type: "Класс", price: "30 конфет", priceNum: 30, details: "Случайный класс (40%)" },
-      { name: "Slot Machine", type: "Валюта", price: "9 конфет", priceNum: 9, details: "Выигрыш 0–300 монет (50%)" }
-    ];
-
-    const storageKey = "aic_days";
-    let memoryDays = [];
-    function loadSavedDays() {
-      try {
-        const raw = localStorage.getItem(storageKey);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed.filter(n => Number.isInteger(n) && n >= 1 && n <= 32) : [];
-      } catch (e) {
-        return memoryDays.slice();
-      }
+    const tabs = document.querySelectorAll("a.tab"), panels = document.querySelectorAll("section.panel");
+    const valid = ["classes","event","calendar","shop","gameplay"];
+    function showTab(id, push) {
+      const t = valid.includes(id) ? id : "classes";
+      tabs.forEach(a => a.classList.toggle("active", a.dataset.tab === t));
+      panels.forEach(p => p.classList.toggle("active", p.id === t));
+      if (push) { try { history.replaceState(null, "", "#" + t); } catch (e) { location.hash = t; } }
     }
-    function persistDays(days) {
-      memoryDays = days.slice();
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(days));
-      } catch (e) {}
-    }
+    tabs.forEach(a => a.addEventListener("click", e => { e.preventDefault(); showTab(a.dataset.tab, true); }));
+    window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+    showTab(location.hash.slice(1), false);
 
-    let toastTimer = null;
-    function showToast(message) {
-      const el = document.getElementById("toast");
-      el.textContent = message;
-      el.classList.add("show");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
-    }
-
-    const validTabs = ["classes", "event", "calendar", "shop", "mechanics"];
-    const tabLinks = document.querySelectorAll("a.tab");
-    function setActiveTab(tabId, updateHash) {
-      const target = validTabs.includes(tabId) ? tabId : "classes";
-      tabLinks.forEach(a => a.classList.toggle("active", a.dataset.tab === target));
-      document.querySelectorAll("main section.panel").forEach(s => s.classList.toggle("active", s.id === target));
-      if (updateHash) {
-        try { history.replaceState(null, "", "#" + target); } catch (e) { location.hash = target; }
-      }
-    }
-    tabLinks.forEach(link => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        setActiveTab(link.dataset.tab, true);
+    const search = document.getElementById("search"), fCat = document.getElementById("filterCat"), cCnt = document.getElementById("classCount");
+    function filterCls() {
+      const q = search.value.trim().toLowerCase(), cat = fCat.value; let n = 0;
+      document.querySelectorAll(".cls").forEach(el => {
+        const ok = (cat === "all" || el.dataset.cat === cat) && (!q || el.textContent.toLowerCase().includes(q));
+        el.style.display = ok ? "" : "none"; if (ok) n++;
       });
-    });
-    window.addEventListener("hashchange", () => {
-      setActiveTab(location.hash.replace("#", ""), false);
-    });
-    setActiveTab(location.hash.replace("#", ""), false);
-
-    const grid = document.getElementById("classGrid");
-    const search = document.getElementById("search");
-    const filterCat = document.getElementById("filterCat");
-    const classCount = document.getElementById("classCount");
-
-    function renderClasses() {
-      const q = search.value.trim().toLowerCase();
-      const cat = filterCat.value;
-      const list = classesData.filter(c =>
-        (cat === "all" || c.cat === cat) &&
-        (!q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.price.toLowerCase().includes(q))
-      );
-      classCount.textContent = `Показано: ${list.length}`;
-      grid.innerHTML = list.map(c => `
-        <article class="card class-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="badge ${c.cat === "Ивентовые" ? "event" : ""}">${c.cat}</span>
-            <span class="muted" style="font-size:0.8rem;">${c.price}</span>
-          </div>
-          <h3>${c.name}</h3>
-          <p class="muted" style="margin:0;">${c.desc}</p>
-        </article>
-      `).join("") || "<p class='muted'>По запросу ничего не найдено.</p>";
+      cCnt.textContent = "Showing: " + n;
     }
-    search.addEventListener("input", renderClasses);
-    filterCat.addEventListener("change", renderClasses);
-    renderClasses();
+    search.addEventListener("input", filterCls); fCat.addEventListener("change", filterCls);
 
-    const calGrid = document.getElementById("calGrid");
-    const calStats = document.getElementById("calStats");
-    const headerProgress = document.getElementById("headerProgress");
-    const calProgressBar = document.getElementById("calProgressBar");
-    const calProgressFill = document.getElementById("calProgressFill");
-    let saved = loadSavedDays();
-
-    function updateCalendarUI() {
-      const count = saved.length;
-      const pct = Math.round((count / 32) * 100);
-      calStats.textContent = `Получено: ${count} из 32 (${pct}%)`;
-      headerProgress.textContent = `Календарь: ${count} / 32`;
-      calProgressBar.setAttribute("aria-valuenow", String(count));
-      calProgressFill.style.width = `${pct}%`;
+    const calGrid = document.getElementById("calGrid"), calStats = document.getElementById("calStats"), hdrProg = document.getElementById("hdrProg"), calFill = document.getElementById("calFill");
+    let mem = [], saved = [];
+    try { const r = JSON.parse(localStorage.getItem("aic_days") || "[]"); if (Array.isArray(r)) saved = r.filter(x => Number.isInteger(x) && x >= 1 && x <= 32); } catch (e) { saved = mem; }
+    function save() { mem = saved.slice(); try { localStorage.setItem("aic_days", JSON.stringify(saved)); } catch (e) {} }
+    function updCal() {
+      const c = saved.length, p = Math.round(c / 32 * 100);
+      calStats.textContent = "Claimed: " + c + " / 32 (" + p + "%)";
+      hdrProg.textContent = "Advent: " + c + " / 32";
+      calFill.style.width = p + "%";
     }
-
-    function renderCalendar() {
+    function drawCal() {
       calGrid.innerHTML = "";
       for (let d = 1; d <= 32; d++) {
-        const isClaimed = saved.includes(d);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "day" + (isClaimed ? " claimed" : "") + (d === 32 ? " highlight" : "");
-        btn.setAttribute("aria-pressed", String(isClaimed));
-        btn.innerHTML = `
-          <div class="day-head">
-            <strong>День ${d}</strong>
-            <span aria-hidden="true">${isClaimed ? "✓" : ""}</span>
-          </div>
-          <div class="muted" style="font-size:0.78rem;">${d === 32 ? "Санта / Финал" : "Награда"}</div>
-        `;
-        btn.addEventListener("click", () => {
-          const idx = saved.indexOf(d);
-          if (idx >= 0) {
-            saved.splice(idx, 1);
-            showToast(`Отметка дня ${d} снята`);
-          } else {
-            saved.push(d);
-            showToast(`День ${d} отмечен как полученный`);
-          }
-          persistDays(saved);
-          const nowClaimed = saved.includes(d);
-          btn.classList.toggle("claimed", nowClaimed);
-          btn.setAttribute("aria-pressed", String(nowClaimed));
-          btn.querySelector(".day-head span").textContent = nowClaimed ? "✓" : "";
-          updateCalendarUI();
-        });
-        calGrid.appendChild(btn);
+        const b = document.createElement("button"); b.type = "button";
+        const on = saved.includes(d);
+        b.className = "day" + (on ? " claimed" : "") + (d === 32 ? " hl" : "");
+        b.innerHTML = "<strong>Day " + d + (on ? " ✓" : "") + "</strong><div class='muted' style='font-size:.76rem;'>" + (d === 32 ? "Santa / Finale" : "Reward") + "</div>";
+        b.onclick = () => { const i = saved.indexOf(d); if (i >= 0) saved.splice(i, 1); else saved.push(d); save(); drawCal(); };
+        calGrid.appendChild(b);
       }
-      updateCalendarUI();
+      updCal();
     }
+    document.getElementById("resetCal").onclick = () => { saved = []; save(); drawCal(); };
+    drawCal();
 
-    document.getElementById("resetCal").addEventListener("click", () => {
-      saved = [];
-      persistDays(saved);
-      renderCalendar();
-      showToast("Прогресс календаря сброшен");
-    });
-    renderCalendar();
-
-    const shopBody = document.getElementById("shopBody");
-    const shopSearch = document.getElementById("shopSearch");
-    const shopType = document.getElementById("shopType");
-    let sortKey = "priceNum";
-    let sortDir = 1;
-
-    function renderShop() {
-      const q = shopSearch.value.trim().toLowerCase();
-      const t = shopType.value;
-      const rows = shopData
-        .filter(item =>
-          (t === "all" || item.type === t) &&
-          (!q || item.name.toLowerCase().includes(q) || item.details.toLowerCase().includes(q) || item.price.toLowerCase().includes(q))
-        )
-        .sort((a, b) => {
-          const av = a[sortKey];
-          const bv = b[sortKey];
-          if (typeof av === "number" && typeof bv === "number") return (av - bv) * sortDir;
-          return String(av).localeCompare(String(bv), "ru") * sortDir;
-        });
-
-      shopBody.innerHTML = rows.map(r => `
-        <tr>
-          <td><strong>${r.name}</strong></td>
-          <td><span class="badge">${r.type}</span></td>
-          <td>${r.price}</td>
-          <td class="muted">${r.details}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="4" class="muted">Товары не найдены.</td></tr>`;
+    const sBody = document.getElementById("shopBody"), sSearch = document.getElementById("shopSearch"), sType = document.getElementById("shopType");
+    let sKey = "price", sDir = 1;
+    function filtShop() {
+      const q = sSearch.value.trim().toLowerCase(), t = sType.value;
+      const rows = Array.from(sBody.querySelectorAll("tr"));
+      rows.forEach(r => r.style.display = (t === "all" || r.dataset.type === t) && (!q || r.textContent.toLowerCase().includes(q)) ? "" : "none");
+      rows.sort((a, b) => sKey === "price" ? (Number(a.dataset.price) - Number(b.dataset.price)) * sDir : a.dataset[sKey].localeCompare(b.dataset[sKey]) * sDir);
+      rows.forEach(r => sBody.appendChild(r));
     }
+    document.querySelectorAll("th.sort").forEach(th => th.onclick = () => { const k = th.dataset.sort; if (sKey === k) sDir *= -1; else { sKey = k; sDir = 1; } filtShop(); });
+    sSearch.addEventListener("input", filtShop); sType.addEventListener("change", filtShop);
 
-    document.querySelectorAll("th.sortable").forEach(th => {
-      th.addEventListener("click", () => {
-        const key = th.dataset.sort;
-        if (sortKey === key) sortDir *= -1;
-        else { sortKey = key; sortDir = 1; }
-        renderShop();
-      });
-    });
-    shopSearch.addEventListener("input", renderShop);
-    shopType.addEventListener("change", renderShop);
-    renderShop();
-
-    let rotationInterval = null;
-    function updateTimer() {
-      const now = new Date();
-      const m = 59 - now.getMinutes();
-      const s = 59 - now.getSeconds();
-      const text = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      document.getElementById("timer").textContent = text;
-      document.getElementById("heroTimer").textContent = text;
+    function tick() {
+      const now = new Date(), m = String(59 - now.getMinutes()).padStart(2, "0"), s = String(59 - now.getSeconds()).padStart(2, "0");
+      document.getElementById("timer").textContent = m + ":" + s;
+      document.getElementById("heroTimer").textContent = m + ":" + s;
     }
-    updateTimer();
-    if (rotationInterval) clearInterval(rotationInterval);
-    rotationInterval = setInterval(updateTimer, 1000);
+    tick(); setInterval(tick, 1000);
   </script>
 </body>
 </html>
