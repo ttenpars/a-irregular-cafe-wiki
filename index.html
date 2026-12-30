@@ -123,25 +123,25 @@
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Cook</h3>
-          <p class="muted" style="margin:0 0 6px;">Basic kitchen class focused on preparing food.</p>
-          <div class="pills"><span class="pill">Candy Shop: 10 candies (20%)</span></div>
+          <p class="muted" style="margin:0 0 6px;">Can carry up to 3 pizzas. Pizza cooks in 8s (instead of 11s) and explodes after 20s (instead of 30s).</p>
+          <div class="pills"><span class="pill b">Class Shop: $150</span><span class="pill">Candy Shop: 10 candies (20%)</span></div>
         </article>
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Barista</h3>
-          <p class="muted" style="margin:0 0 6px;">Drinks and counter specialist.</p>
+          <p class="muted" style="margin:0 0 6px;">Can carry up to 3 coffees. Brews coffee in 8s (instead of 15s for other classes).</p>
           <div class="pills"><span class="pill b">Class Shop: $250</span><span class="pill">Candy Shop: 20 candies (20%)</span></div>
         </article>
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Electrician</h3>
-          <p class="muted" style="margin:0 0 6px;">Handles electricity and electrical panels on the exterior wall.</p>
+          <p class="muted" style="margin:0 0 6px;">Lower shock chance when repairing the exterior electrical panel (20s): 1% per second instead of 3%.</p>
           <div class="pills"><span class="pill b">Class Shop: $350</span><span class="pill">Candy Shop: 35 candies (35%)</span></div>
         </article>
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Engineer</h3>
-          <p class="muted" style="margin:0 0 6px;">Maintains cafe equipment and the generator.</p>
+          <p class="muted" style="margin:0 0 6px;">Spawns a generator with a 70% chance to prevent the power from going out when it is supposed to shut off.</p>
           <div class="pills"><span class="pill b">Class Shop: $750</span><span class="pill">Candy Shop: 60 candies (60%)</span></div>
         </article>
         <article class="card cls" data-cat="Event">
@@ -259,10 +259,10 @@
             <span class="badge ev">Shifts</span>
             <h3>Shift &amp; Food Workflow</h3>
             <ul>
-              <li>Top HUD tracks current shift and orders (e.g. <strong>SHIFT 1 0/5</strong>).</li>
-              <li><strong>Coffee:</strong> Take a cup → Coffee machine (<strong>Brew coffee, 8s</strong>).</li>
+              <li><strong>5 Shifts:</strong> Shift 1 — 5 customers, Shift 2 — 10, Shift 3 — 15, Shift 4 — 20, Shift 5 — 25.</li>
+              <li><strong>Coffee:</strong> Take a cup → Coffee machine (<strong>15s</strong> normally, <strong>8s</strong> as Barista).</li>
               <li><strong>Croissant:</strong> Pick up directly from the bakery shelf.</li>
-              <li><strong>Pizza:</strong> Take raw pizza → put in <strong>Microwave</strong> → take cooked pizza out.</li>
+              <li><strong>Pizza:</strong> Raw pizza → <strong>Microwave</strong> (<strong>11s</strong> normally / <strong>8s</strong> as Cook; explodes after <strong>30s</strong> / <strong>20s</strong> as Cook).</li>
             </ul>
           </div>
           <div class="sub">
