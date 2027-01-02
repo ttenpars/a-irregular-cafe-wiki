@@ -187,6 +187,8 @@
         <a class="tab" href="#event" data-tab="event">New Year Event</a>
         <a class="tab" href="#calendar" data-tab="calendar">Advent Calendar</a>
         <a class="tab" href="#shop" data-tab="shop">Candy Shop</a>
+        <a class="tab" href="#quests" data-tab="quests">Quests</a>
+        <a class="tab" href="#leaderboard" data-tab="leaderboard">Leaderboard</a>
         <a class="tab" href="#gameplay" data-tab="gameplay">Gameplay & Lobbies</a>
       </nav>
     </div>
@@ -221,31 +223,31 @@
           <span class="badge">Base</span>
           <h3>Cook</h3>
           <p class="muted" style="margin:0 0 6px;">Can carry up to 3 pizzas. Pizza cooks in 8s (instead of 11s) and explodes after 20s (instead of 30s).</p>
-          <div class="pills"><span class="pill b">Class Shop: $150</span><span class="pill">Candy Shop: 10 candies (20%)</span></div>
+          <div class="pills"><span class="pill b">Class Shop: $150</span></div>
         </article>
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Barista</h3>
           <p class="muted" style="margin:0 0 6px;">Can carry up to 3 coffees. Brews coffee in 8s (instead of 15s for other classes).</p>
-          <div class="pills"><span class="pill b">Class Shop: $250</span><span class="pill">Candy Shop: 20 candies (20%)</span></div>
+          <div class="pills"><span class="pill b">Class Shop: $250</span></div>
         </article>
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Electrician</h3>
           <p class="muted" style="margin:0 0 6px;">Lower shock chance when repairing the exterior electrical panel (20s): 1% per second instead of 3%.</p>
-          <div class="pills"><span class="pill b">Class Shop: $350</span><span class="pill">Candy Shop: 35 candies (35%)</span></div>
+          <div class="pills"><span class="pill b">Class Shop: $350</span></div>
         </article>
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Engineer</h3>
           <p class="muted" style="margin:0 0 6px;">Spawns a generator with a 70% chance to prevent the power from going out when it is supposed to shut off.</p>
-          <div class="pills"><span class="pill b">Class Shop: $750</span><span class="pill">Candy Shop: 60 candies (60%)</span></div>
+          <div class="pills"><span class="pill b">Class Shop: $750</span></div>
         </article>
         <article class="card cls" data-cat="Base">
           <span class="badge">Base</span>
           <h3>Medic</h3>
           <p class="muted" style="margin:0 0 6px;">Gives a medkit (1 per match) that can revive a fallen teammate.</p>
-          <div class="pills"><span class="pill b">Class Shop: $1000</span><span class="pill">Candy Shop: 80 candies</span></div>
+          <div class="pills"><span class="pill b">Class Shop: $1000</span></div>
         </article>
         <article class="card cls" data-cat="Event">
           <span class="badge ev">Event</span>
@@ -345,6 +347,28 @@
       </div>
     </section>
 
+    <section id="quests" class="panel">
+      <div class="card">
+        <span class="badge ev" style="margin-bottom:6px;">New • Quests</span>
+        <h2>Daily Quests</h2>
+        <ul>
+          <li>Exact quest list is not known yet (to be added once confirmed).</li>
+          <li>Quests reset daily at <strong>00:00 MSK</strong> (21:00 UTC).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="panel">
+      <div class="card">
+        <span class="badge ok" style="margin-bottom:6px;">New • Leaderboard</span>
+        <h2>Global Leaderboard</h2>
+        <ul>
+          <li>Tracks the world's top players ranked by <strong>Money ($)</strong>.</li>
+          <li>Current top player rankings are not known yet (to be added once confirmed).</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="gameplay" class="panel">
       <div class="card">
         <h2>Gameplay, Lobbies &amp; Cafe Stations</h2>
@@ -378,22 +402,6 @@
               <li><strong>Holiday Decor</strong> — winter cafe decorations.</li>
             </ul>
           </div>
-          <div class="sub">
-            <span class="badge ev">New • Quests</span>
-            <h3>Daily Quests</h3>
-            <ul>
-              <li>Exact quest list is not known yet (to be added once confirmed).</li>
-              <li>Quests reset daily at <strong>00:00 MSK</strong> (21:00 UTC).</li>
-            </ul>
-          </div>
-          <div class="sub">
-            <span class="badge ok">New • Leaderboard</span>
-            <h3>Global Leaderboard</h3>
-            <ul>
-              <li>Tracks the world's top players ranked by <strong>Money ($)</strong>.</li>
-              <li>Current top player rankings are not known yet (to be added once confirmed).</li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
@@ -402,13 +410,13 @@
   <footer>
     <div class="wrap top">
       <span>A Irregular Cafe — Unofficial Wiki • Game by Trempars (Roblox)</span>
-      <span>Direct links: #classes • #event • #calendar • #shop • #gameplay</span>
+      <span>Direct links: #classes • #event • #calendar • #shop • #quests • #leaderboard • #gameplay</span>
     </div>
   </footer>
 
   <script>
     const tabs = document.querySelectorAll("a.tab"), panels = document.querySelectorAll("section.panel");
-    const valid = ["classes","event","calendar","shop","gameplay"];
+    const valid = ["classes","event","calendar","shop","quests","leaderboard","gameplay"];
     function showTab(id, push) {
       const t = valid.includes(id) ? id : "classes";
       tabs.forEach(a => a.classList.toggle("active", a.dataset.tab === t));
